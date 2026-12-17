@@ -4,12 +4,6 @@ import { useEffect, useRef, useState } from "react"
 import { Check, X } from "lucide-react"
 import { recentRegistrants } from "./content"
 
-const reviewNames = [
-  "Purvesh", "Aarav", "Ananya", "Ishaan", "Kavya", "Rohan",
-  "Meera", "Vivaan", "Riya", "Pranav", "Nisha", "Dhruv",
-  "Neha", "Kabir", "Saanvi", "Ishita", "Aditya", "Diya",
-]
-
 const visibleFor = 7_000
 const dismissedKey = "roy-registrations-dismissed-v2"
 
@@ -20,8 +14,7 @@ export default function RegistrationToast() {
 
   useEffect(() => {
     if (dismissed) return
-    const reviewing = new URLSearchParams(window.location.search).get("review") === "1"
-    const names = reviewing ? reviewNames : recentRegistrants
+    const names = recentRegistrants
     if (names.length === 0) return
     try {
       if (window.sessionStorage.getItem(dismissedKey) === "yes") return
@@ -41,7 +34,7 @@ export default function RegistrationToast() {
     }
 
     function show() {
-      if (document.visibilityState === "visible" && !document.querySelector(".checkout[open]") && !toast.current) {
+      if (document.visibilityState === "visible" && !document.querySelector(".seat-modal[open]") && !toast.current) {
         const choices = names.filter(candidate => candidate !== previous || names.length === 1)
         previous = choices[Math.floor(Math.random() * choices.length)]
         setMessage(previous)

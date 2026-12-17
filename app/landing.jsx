@@ -6,7 +6,8 @@ import {
   ChevronDown, Clock3, ExternalLink, Globe2, MessageCircle,
   Mic, Presentation, Sparkles, Target, Timer, Users, Video, X,
 } from "lucide-react"
-import BookingNotice, { track } from "./checkout"
+import { track } from "./checkout"
+import SeatModal from "./seat-modal"
 import RegistrationToast from "./registration-toast"
 import {
   bonuses, choices, coachHighlights, event, faqs, framework, inclusions,
@@ -15,7 +16,6 @@ import {
 } from "./content"
 
 const offer = `₹${event.price}`
-const canRegister = Boolean(event.registrationUrl)
 const attributionKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"]
 const audienceIcons = [Presentation, Users, BriefcaseBusiness, MessageCircle]
 const outcomeIcons = [Mic, Target, Presentation, Users, BriefcaseBusiness, MessageCircle]
@@ -462,53 +462,5 @@ export default function Landing() {
       <RegistrationToast />
       <SeatModal dialog={dialog} />
     </>
-  )
-}
-
-function SeatModal({ dialog }) {
-  const [submitted, setSubmitted] = useState(false)
-
-  function handleSubmit(e) {
-    e.preventDefault()
-    setSubmitted(true)
-    window.location.href = "https://pages.razorpay.com/stores/st_UCm6RIVvL4C8xq"
-  }
-
-  return (
-    <dialog ref={dialog} className="seat-modal" aria-labelledby="seat-modal-title">
-      <button type="button" className="seat-modal-close" aria-label="Close" onClick={() => dialog.current?.close()}>
-        <X size={18} aria-hidden="true" />
-      </button>
-      <h2 id="seat-modal-title">Save My Seat</h2>
-      <p className="seat-modal-sub">
-        Bookmark the Date: {event.date ? [event.date, event.time].filter(Boolean).join(" at ") : `${event.duration} · Live online with Roy`}
-      </p>
-      <form className="seat-modal-form" onSubmit={handleSubmit}>
-        <label>
-          <span>Your Name</span>
-          <input type="text" name="name" placeholder="Name" required />
-        </label>
-        <label>
-          <span>Your Email Address</span>
-          <input type="email" name="email" placeholder="Email" required />
-        </label>
-        <label>
-          <span>Your Phone Number</span>
-          <input type="tel" name="phone" placeholder="Your Phone Number" required />
-        </label>
-        <label>
-          <span>Experience (Years)</span>
-          <input type="text" name="experience" placeholder="Years of Experience" required />
-        </label>
-        <button type="submit" className="button seat-modal-submit">
-          Register Now
-        </button>
-      </form>
-      {submitted && (
-        <p className="seat-modal-success" role="status">
-          Thank you for your message. It has been sent.
-        </p>
-      )}
-    </dialog>
   )
 }

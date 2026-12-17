@@ -17,7 +17,7 @@ export const event = {
   duration: "2 hours",
   language: null,
   platform: null,
-  registrationUrl: process.env.NEXT_PUBLIC_REGISTRATION_URL || null,
+  registrationUrl: process.env.NEXT_PUBLIC_REGISTRATION_URL || "https://pages.razorpay.com/stores/st_UCm6RIVvL4C8xq",
   confirmationDetails: null,
   replayDetails: null,
 }

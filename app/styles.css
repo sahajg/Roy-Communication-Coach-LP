@@ -346,3 +346,7 @@ button { cursor: pointer; }
   font-weight: 800;
   white-space: nowrap;
 }
+
+.seat-modal-error { margin-top: 14px; color: #fecaca; }
+.seat-modal-submit:disabled { opacity: .65; cursor: wait; }
+.seat-modal-payment { margin-top: 14px; width: 100%; }
